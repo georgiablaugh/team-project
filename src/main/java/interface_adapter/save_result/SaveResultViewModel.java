@@ -1,5 +1,7 @@
 package interface_adapter.save_result;
 
+import use_case.QuizResultData;
+
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 
@@ -13,6 +15,7 @@ public class SaveResultViewModel {
 
     private String message = "";
     private String error;
+    private QuizResultData savedResult;
 
     public String getMessage() {
         return message;
@@ -38,5 +41,12 @@ public class SaveResultViewModel {
     // View listens to viewModel
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         support.addPropertyChangeListener(listener);
+    }
+    public QuizResultData getSavedResult() {
+        return savedResult;
+    }
+
+    public void setSavedResult(QuizResultData savedResult) {
+        this.savedResult = savedResult;
     }
 }
